@@ -1,4 +1,4 @@
-```python
+
 """Lab 04 - Phish or Legit?: TF-IDF + Naive Bayes / Logistic Regression (no UI code here).
 
 The split happens BEFORE any fitting. Everything that learns from data
@@ -140,4 +140,3 @@ if __name__ == "__main__":
             "Northbank: your account has been locked. Verify now http://bit.ly/abc123"
         )
     )
-```
