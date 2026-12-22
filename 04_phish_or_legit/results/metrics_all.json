@@ -1,0 +1,26 @@
+{
+    "Naive Bayes": {
+        "Accuracy": 0.858,
+        "Precision": 0.6106870229007634,
+        "Recall": 0.8,
+        "F1-score": 0.6926406926406926
+    },
+    "Logistic Regression": {
+        "Accuracy": 0.894,
+        "Precision": 0.7473684210526316,
+        "Recall": 0.71,
+        "F1-score": 0.7282051282051282
+    },
+    "MLP + Attention": {
+        "Accuracy": 0.896,
+        "Precision": 0.7790697674418605,
+        "Recall": 0.67,
+        "F1-score": 0.7204301075268817
+    },
+    "RNN + Attention": {
+        "Accuracy": 0.902,
+        "Precision": 0.7428571428571429,
+        "Recall": 0.78,
+        "F1-score": 0.7609756097560976
+    }
+}

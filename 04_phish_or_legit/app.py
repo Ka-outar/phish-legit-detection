@@ -1,5 +1,7 @@
 
 import json
+from pathlib import Path
+
 import streamlit as st
 import tensorflow as tf
 
@@ -8,6 +10,10 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 from src.pipeline import load_data, split, make_pipeline, predict
 from src.deep_models import build_mlp_attention, build_rnn_attention
+
+BASE_DIR = Path(__file__).resolve().parent
+RESULTS_DIR = BASE_DIR / "results"
+MODELS_DIR = RESULTS_DIR / "models"
 
 st.set_page_config(
     page_title="PHISH / OR LEGIT",
@@ -91,16 +97,16 @@ def load_models():
     lr = make_pipeline("lr").fit(X_train, y_train)
 
     mlp = tf.keras.models.load_model(
-        "results/models/mlp_attention.keras"
+        MODELS_DIR / "mlp_attention.keras"
     )
     rnn = tf.keras.models.load_model(
-        "results/models/rnn_attention.keras"
+        MODELS_DIR / "rnn_attention.keras"
     )
 
-    with open("results/tokenizer.json", encoding="utf-8") as file:
+    with open(RESULTS_DIR / "tokenizer.json", encoding="utf-8") as file:
         tokenizer = tokenizer_from_json(file.read())
 
-    with open("results/metrics_all.json", encoding="utf-8") as file:
+    with open(RESULTS_DIR / "metrics_all.json", encoding="utf-8") as file:
         metrics = json.load(file)
 
     return nb, lr, mlp, rnn, tokenizer, metrics
